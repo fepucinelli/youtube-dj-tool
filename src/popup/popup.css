@@ -1,0 +1,630 @@
+/* ============================================================
+   YouTube DJ Tool — Popup Stylesheet
+   Aesthetic: Warm Analog Hardware / CDJ Control Surface
+   Fonts: Chakra Petch (labels) + Share Tech Mono (display)
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;600;700&family=Share+Tech+Mono&display=swap');
+
+/* --- Tokens --- */
+:root {
+  --bg-void:       #07060b;
+  --bg-panel:      #0d0c14;
+  --bg-surface:    #131220;
+  --bg-raised:     #1a1828;
+  --bg-recessed:   #05040a;
+  --bg-display:    #060509;
+
+  --gold:          #c49a2a;
+  --gold-bright:   #f0bf47;
+  --gold-dim:      #7a5f18;
+  --gold-glow:     rgba(196, 154, 42, 0.25);
+
+  --green:         #3ddc84;
+  --red:           #e05c5c;
+
+  --text-primary:  #c4b080;
+  --text-muted:    #54486a;
+  --text-dim:      #2e293a;
+
+  --border-subtle: #1c1a28;
+  --border-mid:    #2a2840;
+  --border-accent: #6b5418;
+
+  --radius-sm:     3px;
+  --radius-md:     5px;
+}
+
+/* --- Reset --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* --- Body --- */
+body {
+  width: 288px;
+  background: var(--bg-void);
+  font-family: 'Chakra Petch', 'Segoe UI', sans-serif;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- Panel --- */
+.panel {
+  width: 288px;
+  background: var(--bg-panel);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  /* Subtle grid texture */
+  background-image:
+    linear-gradient(rgba(255,255,255,0.012) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.012) 1px, transparent 1px);
+  background-size: 10px 10px;
+}
+
+/* Top edge accent line */
+.panel::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-dim), var(--gold), var(--gold-dim), transparent);
+  opacity: 0.6;
+  z-index: 10;
+}
+
+/* ======================
+   HEADER
+   ====================== */
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px 10px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  position: relative;
+}
+
+/* Inset shadow below header */
+.panel-header::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.4), transparent);
+  pointer-events: none;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-disc {
+  color: var(--gold);
+  flex-shrink: 0;
+  animation: disc-spin 12s linear infinite;
+  filter: drop-shadow(0 0 4px var(--gold-glow));
+}
+
+@keyframes disc-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.brand-name {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.brand-name span {
+  color: var(--gold);
+}
+
+/* Status LEDs */
+.status-cluster {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.led {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--text-dim);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+.led.active {
+  background: var(--green);
+  box-shadow: 0 0 5px rgba(61, 220, 132, 0.7);
+}
+
+.led.error {
+  background: var(--red);
+  box-shadow: 0 0 5px rgba(224, 92, 92, 0.7);
+}
+
+/* ======================
+   PITCH RANGE SECTION
+   ====================== */
+.range-section {
+  padding: 10px 14px 9px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.section-label {
+  display: block;
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  margin-bottom: 7px;
+}
+
+.range-buttons {
+  display: flex;
+  gap: 4px;
+}
+
+.range-btn {
+  flex: 1;
+  padding: 5px 2px;
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  background: var(--bg-raised);
+  color: var(--text-muted);
+  border: 1px solid var(--border-mid);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: color 0.12s, border-color 0.12s, background 0.12s, box-shadow 0.12s;
+  user-select: none;
+}
+
+.range-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--gold-dim);
+  background: #1e1c2c;
+}
+
+.range-btn:active {
+  transform: translateY(1px);
+}
+
+.range-btn.active {
+  background: #1c1608;
+  color: var(--gold-bright);
+  border-color: var(--gold-dim);
+  box-shadow:
+    0 0 10px var(--gold-glow),
+    inset 0 1px 0 rgba(255,255,255,0.05);
+}
+
+/* ======================
+   FADER SECTION
+   ====================== */
+.fader-section {
+  padding: 16px 14px 14px;
+  display: flex;
+  justify-content: center;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.fader-assembly {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 210px;
+}
+
+/* --- Left side (pole labels + ticks) --- */
+.fader-side.left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: 100%;
+  gap: 0;
+}
+
+.pole-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  line-height: 1;
+  width: 16px;
+  text-align: right;
+}
+
+.pole-label.plus  { color: #5a8a60; }
+.pole-label.minus { color: #8a5a5a; }
+
+.ticks {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 172px;
+  align-items: flex-end;
+}
+
+.tick {
+  height: 1px;
+  background: var(--border-mid);
+  border-radius: 1px;
+}
+
+.tick.major  { width: 14px; background: var(--text-dim); }
+.tick.minor  { width: 8px;  }
+.tick.center { width: 16px; background: var(--gold-dim); height: 1px; }
+
+/* --- Center (fader groove + input) --- */
+.fader-center {
+  position: relative;
+  height: 100%;
+  width: 54px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Horizontal center-zero indicator */
+.center-line {
+  position: absolute;
+  top: 50%;
+  left: 2px;
+  right: 2px;
+  height: 1px;
+  background: var(--gold-dim);
+  opacity: 0.35;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.groove-rail {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 186px;
+  width: 100%;
+}
+
+/* The groove / background track */
+.groove-rail::before {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  background: var(--bg-recessed);
+  border-radius: 2px;
+  border: 1px solid #1a1828;
+  box-shadow: inset 0 1px 4px rgba(0,0,0,0.8);
+}
+
+/* ---- VERTICAL RANGE INPUT ---- */
+#speedSlider {
+  writing-mode: vertical-lr;
+  direction: rtl;        /* max (positive) at top */
+  -webkit-appearance: none;
+  appearance: none;
+  height: 186px;
+  width: 54px;
+  background: transparent;
+  cursor: grab;
+  position: relative;
+  z-index: 2;
+  outline: none;
+}
+
+#speedSlider:active {
+  cursor: grabbing;
+}
+
+/* Transparent track (our groove-rail::before serves as the visual track) */
+#speedSlider::-webkit-slider-runnable-track {
+  -webkit-appearance: none;
+  width: 4px;
+  height: 186px;
+  background: transparent;
+}
+
+/* The fader handle */
+#speedSlider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  /* In vertical mode with writing-mode: vertical-lr:
+     width  = dimension perpendicular to travel (horizontal)
+     height = dimension along travel (vertical) */
+  width: 50px;
+  height: 14px;
+  background:
+    linear-gradient(
+      to bottom,
+      #2e2c40 0%,
+      #3c3a54 18%,
+      #484660 32%,
+      var(--gold) 44%,
+      var(--gold-bright) 50%,
+      var(--gold) 56%,
+      #484660 68%,
+      #3c3a54 82%,
+      #2e2c40 100%
+    );
+  border: 1px solid rgba(196, 154, 42, 0.5);
+  border-radius: 2px;
+  box-shadow:
+    0 3px 10px rgba(0,0,0,0.7),
+    0 0 8px var(--gold-glow),
+    inset 0 1px 0 rgba(255,255,255,0.12),
+    inset 0 -1px 0 rgba(0,0,0,0.4);
+  transition: box-shadow 0.1s, border-color 0.1s;
+}
+
+#speedSlider:active::-webkit-slider-thumb {
+  box-shadow:
+    0 3px 14px rgba(0,0,0,0.6),
+    0 0 14px rgba(196, 154, 42, 0.5),
+    inset 0 1px 0 rgba(255,255,255,0.15);
+  border-color: var(--gold);
+}
+
+/* --- Right side (numeric scale) --- */
+.fader-side.right {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  height: 100%;
+  padding: 1px 0;
+}
+
+.scale-num {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  color: var(--text-dim);
+  line-height: 1;
+}
+
+.scale-num.zero {
+  color: var(--gold-dim);
+  font-size: 10px;
+}
+
+/* ======================
+   DISPLAY SECTION
+   ====================== */
+.display-section {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.display-panel {
+  background: var(--bg-display);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 8px 11px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Scanline overlay for CRT/LCD feel */
+.display-panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0px,
+    transparent 2px,
+    rgba(0,0,0,0.08) 2px,
+    rgba(0,0,0,0.08) 3px
+  );
+  pointer-events: none;
+  border-radius: var(--radius-md);
+}
+
+.display-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 2px 0;
+}
+
+.display-label {
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+.display-value {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 20px;
+  color: var(--gold);
+  text-shadow:
+    0 0 8px rgba(196, 154, 42, 0.6),
+    0 0 20px rgba(196, 154, 42, 0.2);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  position: relative;
+  z-index: 1;
+  transition: color 0.15s, text-shadow 0.15s;
+}
+
+.display-value.dim {
+  color: var(--text-dim);
+  text-shadow: none;
+  font-size: 18px;
+}
+
+.display-divider {
+  height: 1px;
+  background: var(--border-subtle);
+  margin: 5px 0;
+}
+
+/* ======================
+   CONTROLS SECTION
+   ====================== */
+.controls-section {
+  padding: 10px 14px;
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.bpm-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ctrl-label {
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+.bpm-input {
+  background: var(--bg-recessed);
+  border: 1px solid var(--border-mid);
+  border-radius: var(--radius-sm);
+  padding: 6px 8px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 15px;
+  color: var(--text-muted);
+  width: 100%;
+  outline: none;
+  transition: border-color 0.15s, color 0.15s, box-shadow 0.15s;
+}
+
+.bpm-input::placeholder {
+  color: var(--text-dim);
+}
+
+.bpm-input:focus {
+  border-color: var(--gold-dim);
+  color: var(--gold);
+  box-shadow: 0 0 8px var(--gold-glow);
+}
+
+/* Hide number arrows */
+.bpm-input::-webkit-outer-spin-button,
+.bpm-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+}
+
+/* Reset button */
+.reset-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 10px;
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--bg-raised);
+  color: var(--text-muted);
+  border: 1px solid var(--border-mid);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.12s, border-color 0.12s, box-shadow 0.12s;
+  user-select: none;
+}
+
+.reset-btn:hover {
+  color: #e07070;
+  border-color: #5a3030;
+}
+
+.reset-btn:active {
+  color: var(--red);
+  border-color: var(--red);
+  box-shadow: 0 0 10px rgba(224, 92, 92, 0.3);
+  transform: translateY(1px);
+}
+
+/* ======================
+   FOOTER
+   ====================== */
+.panel-footer {
+  padding: 6px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg-surface);
+}
+
+.footer-chip {
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+/* ======================
+   ANIMATIONS / STATES
+   ====================== */
+
+/* Pitch active glow on display value */
+.display-value.positive {
+  color: var(--gold-bright);
+  text-shadow:
+    0 0 10px rgba(240, 191, 71, 0.7),
+    0 0 24px rgba(240, 191, 71, 0.25);
+}
+
+.display-value.negative {
+  color: #d4956a;
+  text-shadow:
+    0 0 10px rgba(212, 149, 106, 0.7),
+    0 0 24px rgba(212, 149, 106, 0.2);
+}
+
+/* Fader at zero — subtle pulse on center line */
+.fader-center.at-zero .center-line {
+  animation: zero-pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes zero-pulse {
+  0%, 100% { opacity: 0.35; }
+  50%       { opacity: 0.7; }
+}
+
+/* Panel entrance */
+.panel {
+  animation: panel-in 0.2s ease-out;
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

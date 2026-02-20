@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="popup.css" />
+  <title>YouTube DJ</title>
+</head>
+<body>
+  <div class="panel">
+
+    <!-- Header -->
+    <header class="panel-header">
+      <div class="brand">
+        <svg class="brand-disc" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
+          <circle cx="12" cy="12" r="5.5" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="12" cy="12" r="1.8" fill="currentColor"/>
+          <line x1="12" y1="6.5" x2="12" y2="2" stroke="currentColor" stroke-width="1" opacity="0.4"/>
+          <line x1="12" y1="17.5" x2="12" y2="22" stroke="currentColor" stroke-width="1" opacity="0.4"/>
+        </svg>
+        <h1 class="brand-name">YT <span>DJ</span> TOOL</h1>
+      </div>
+      <div class="status-cluster">
+        <span class="led" title="Standby"></span>
+        <span class="led active" id="statusLed" title="Active"></span>
+        <span class="led" title="Error" id="errorLed"></span>
+      </div>
+    </header>
+
+    <!-- Pitch Range Selector -->
+    <section class="range-section" aria-label="Pitch range selector">
+      <span class="section-label">PITCH RANGE</span>
+      <div class="range-buttons" role="group" aria-label="Select pitch range">
+        <button class="range-btn" data-range="6" aria-pressed="false">±6%</button>
+        <button class="range-btn" data-range="10" aria-pressed="false">±10%</button>
+        <button class="range-btn active" data-range="16" aria-pressed="true">±16%</button>
+        <button class="range-btn" data-range="100" aria-pressed="false">WIDE</button>
+      </div>
+    </section>
+
+    <!-- Pitch Fader -->
+    <section class="fader-section" aria-label="Pitch fader">
+      <div class="fader-assembly">
+
+        <!-- Left: pole labels + tick marks -->
+        <div class="fader-side left" aria-hidden="true">
+          <span class="pole-label plus">+</span>
+          <div class="ticks">
+            <span class="tick major"></span>
+            <span class="tick minor"></span>
+            <span class="tick minor"></span>
+            <span class="tick minor"></span>
+            <span class="tick center" id="centerTickLeft"></span>
+            <span class="tick minor"></span>
+            <span class="tick minor"></span>
+            <span class="tick minor"></span>
+            <span class="tick major"></span>
+          </div>
+          <span class="pole-label minus">−</span>
+        </div>
+
+        <!-- Center: the fader -->
+        <div class="fader-center">
+          <div class="groove-rail">
+            <input
+              type="range"
+              id="speedSlider"
+              min="-16"
+              max="16"
+              value="0"
+              step="1"
+              aria-label="Pitch control"
+              aria-valuemin="-16"
+              aria-valuemax="16"
+              aria-valuenow="0"
+            />
+          </div>
+          <div class="center-line" aria-hidden="true"></div>
+        </div>
+
+        <!-- Right: numeric scale -->
+        <div class="fader-side right" aria-hidden="true">
+          <span class="scale-num top">16</span>
+          <span class="scale-num mid">8</span>
+          <span class="scale-num zero">0</span>
+          <span class="scale-num mid">8</span>
+          <span class="scale-num bot">16</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Readout Display (LCD style) -->
+    <section class="display-section" aria-label="Speed readout">
+      <div class="display-panel" role="status" aria-live="polite">
+        <div class="display-row">
+          <span class="display-label">PITCH</span>
+          <span class="display-value" id="pitchDisplay">+0%</span>
+        </div>
+        <div class="display-divider"></div>
+        <div class="display-row">
+          <span class="display-label">BPM OUT</span>
+          <span class="display-value dim" id="bpmDisplay">—</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Controls: BPM input + Reset -->
+    <section class="controls-section" aria-label="Controls">
+      <div class="bpm-group">
+        <label class="ctrl-label" for="nativeBpm">NATIVE BPM</label>
+        <input
+          type="number"
+          id="nativeBpm"
+          class="bpm-input"
+          placeholder="—"
+          min="40"
+          max="300"
+          step="0.5"
+          aria-label="Native BPM"
+        />
+      </div>
+      <button id="resetBtn" class="reset-btn" aria-label="Reset pitch to zero">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <polyline points="1 4 1 10 7 10"/>
+          <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+        </svg>
+        RESET
+      </button>
+    </section>
+
+    <!-- Footer -->
+    <footer class="panel-footer" aria-label="Extension info">
+      <span class="footer-chip">v2.0</span>
+      <span class="footer-chip">SPEED CTRL</span>
+    </footer>
+
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

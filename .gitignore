@@ -1,0 +1,12 @@
+# Legacy root-level files (superseded by src/)
+popup.html
+popup.js
+content.js
+style.css
+
+# macOS
+.DS_Store
+
+# Editor
+.vscode/
+.idea/

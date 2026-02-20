@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube DJ Tool",
+  "version": "2.0",
+  "description": "A DJ-style pitch/speed control panel for YouTube. Adjust playback rate up to ±100%, calculate output BPM in real time.",
+
+  "permissions": ["activeTab", "scripting"],
+
+  "host_permissions": [
+    "*://*.youtube.com/*"
+  ],
+
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "YouTube DJ Tool",
+    "default_icon": {
+      "16":  "assets/icons/icon16.png",
+      "48":  "assets/icons/icon48.png",
+      "128": "assets/icons/icon128.png"
+    }
+  },
+
+  "icons": {
+    "16":  "assets/icons/icon16.png",
+    "48":  "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["src/content/index.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
